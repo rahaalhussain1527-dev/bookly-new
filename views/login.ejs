@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+        <div class="bg-white p-3 p-md-4 rounded shadow-sm">
+            <h1 class="h2 h1-md text-center mb-3 mb-md-4" style="color: var(--color-primary-dark); font-size: clamp(1.5rem, 4vw, 2rem);">Giriş Yap</h1>
+            
+            <form method="POST" action="/login" class="d-flex flex-column gap-3">
+                <div>
+                    <label for="email" class="form-label fw-bold">E-posta:</label>
+                    <input type="email" id="email" name="email" required class="form-control form-control-lg">
+                </div>
+                
+                <div>
+                    <label for="password" class="form-label fw-bold">Şifre:</label>
+                    <input type="password" id="password" name="password" required class="form-control form-control-lg">
+                </div>
+                
+                <button type="submit" class="btn w-100 mt-2" style="padding: 0.75rem; font-size: clamp(0.95rem, 2vw, 1rem);">Giriş Yap</button>
+            </form>
+            
+            <p class="text-center text-muted mt-3 mt-md-4 mb-0" style="font-size: clamp(0.875rem, 2vw, 1rem);">
+                Hesabınız yok mu? <a href="/register" style="color: var(--color-primary-dark);">Buradan kayıt olun</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

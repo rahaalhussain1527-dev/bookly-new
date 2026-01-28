@@ -1,0 +1,82 @@
+<%- include('partials/header') %>
+
+<h1 class="h2 h1-md mb-2 mb-md-3" style="font-size: clamp(1.5rem, 4vw, 2rem);">Yönetici Kontrol Paneli</h1>
+<p class="text-muted mb-3 mb-md-4" style="font-size: clamp(0.875rem, 2vw, 1rem);">Kütüphane istatistiklerinin ve son aktivitelerin özeti</p>
+
+<!-- Statistics Cards -->
+<div class="row g-3 g-md-4 mb-4 mb-md-5">
+    <div class="col-6 col-md-3">
+        <div class="text-white p-3 p-md-4 rounded shadow-sm h-100" style="background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);">
+            <h3 class="small mb-2" style="opacity: 0.9; font-size: clamp(0.75rem, 2vw, 0.9rem);">Toplam Kullanıcı</h3>
+            <p class="display-5 fw-bold mb-0" style="font-size: clamp(1.5rem, 4vw, 2.5rem);"><%= stats.totalUsers %></p>
+        </div>
+    </div>
+    
+    <div class="col-6 col-md-3">
+        <div class="text-white p-3 p-md-4 rounded shadow-sm h-100" style="background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);">
+            <h3 class="small mb-2" style="opacity: 0.9; font-size: clamp(0.75rem, 2vw, 0.9rem);">Toplam Kitap</h3>
+            <p class="display-5 fw-bold mb-0" style="font-size: clamp(1.5rem, 4vw, 2.5rem);"><%= stats.totalBooks %></p>
+        </div>
+    </div>
+    
+    <div class="col-6 col-md-3">
+        <div class="text-white p-3 p-md-4 rounded shadow-sm h-100" style="background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);">
+            <h3 class="small mb-2" style="opacity: 0.9; font-size: clamp(0.75rem, 2vw, 0.9rem);">Toplam Ödünç Alma</h3>
+            <p class="display-5 fw-bold mb-0" style="font-size: clamp(1.5rem, 4vw, 2.5rem);"><%= stats.totalBorrows %></p>
+        </div>
+    </div>
+    
+    <div class="col-6 col-md-3">
+        <div class="text-white p-3 p-md-4 rounded shadow-sm h-100" style="background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);">
+            <h3 class="small mb-2" style="opacity: 0.9; font-size: clamp(0.75rem, 2vw, 0.9rem);">Aktif Ödünçler</h3>
+            <p class="display-5 fw-bold mb-0" style="font-size: clamp(1.5rem, 4vw, 2.5rem);"><%= stats.activeBorrows %></p>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="bg-white p-3 p-md-4 rounded shadow-sm mb-3 mb-md-4">
+    <h2 class="h4 h3-md mb-3 mb-md-4" style="color: var(--color-primary-dark); font-size: clamp(1.25rem, 3vw, 1.5rem);">Hızlı İşlemler</h2>
+    <div class="d-flex flex-column flex-sm-row gap-2">
+        <a href="/admin/books" class="btn">Kitapları Yönet</a>
+        <a href="/" class="btn">Kütüphaneyi Görüntüle</a>
+    </div>
+</div>
+
+<!-- Recent Borrows -->
+<div class="bg-white p-3 p-md-4 rounded shadow-sm">
+    <h2 class="h4 h3-md mb-3 mb-md-4" style="color: var(--color-primary-dark); font-size: clamp(1.25rem, 3vw, 1.5rem);">Son Ödünç Alma İşlemleri</h2>
+    
+    <% if (recentBorrows && recentBorrows.length > 0) { %>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark" style="background-color: var(--color-primary-dark);">
+                    <tr>
+                        <th scope="col" class="text-break">Kullanıcı</th>
+                        <th scope="col" class="text-break">Kitap</th>
+                        <th scope="col" class="text-break d-none d-md-table-cell">Ödünç Alma Tarihi</th>
+                        <th scope="col" class="text-break">Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% recentBorrows.forEach((borrow, index) => { %>
+                        <tr class="<%= index % 2 === 0 ? 'table-light' : '' %>">
+                            <td class="text-break"><%= borrow.user_name || borrow.user_email %></td>
+                            <td class="text-break"><%= borrow.book_title %></td>
+                            <td class="text-break d-none d-md-table-cell"><%= new Date(borrow.borrow_date).toLocaleDateString('tr-TR') %></td>
+                            <td>
+                                <span class="badge <%= borrow.status === 'borrowed' ? 'bg-warning text-dark' : 'bg-success' %>">
+                                    <%= borrow.status === 'borrowed' ? 'Ödünç Alındı' : 'İade Edildi' %>
+                                </span>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    <% } else { %>
+        <p class="text-center text-muted py-4 mb-0">Son ödünç alma işlemi bulunmamaktadır.</p>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

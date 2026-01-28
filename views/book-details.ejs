@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-10 col-xl-8">
+        <div class="bg-white p-3 p-md-4 rounded shadow-sm">
+            <a href="/" class="text-decoration-none mb-2 mb-md-3 d-inline-block" style="color: var(--color-primary-soft);">← Ana Sayfaya Dön</a>
+            
+            <h1 class="h2 h1-md mb-3 mb-md-4" style="color: var(--color-primary-dark); font-size: clamp(1.5rem, 4vw, 2rem);"><%= book.title %></h1>
+            
+            <div class="mb-4">
+                <p class="mb-2 mb-md-3" style="font-size: clamp(1rem, 2.5vw, 1.1rem);"><strong>Yazar:</strong> <%= book.author %></p>
+                <p class="mb-2 mb-md-3" style="font-size: clamp(1rem, 2.5vw, 1.1rem);"><strong>Kategori:</strong> <%= book.category %></p>
+                <p class="mb-0" style="font-size: clamp(1rem, 2.5vw, 1.1rem);">
+                    <strong>Durum:</strong> 
+                    <span class="badge <%= book.available ? 'bg-success' : 'bg-danger' %>" style="font-size: 0.9rem;">
+                        <%= book.available ? 'Müsait' : 'Müsait Değil' %>
+                    </span>
+                </p>
+            </div>
+            
+            <% if (user) { %>
+                <% if (book.available && !alreadyBorrowed) { %>
+                    <a href="/borrow/<%= book.id %>" class="btn btn-success mt-2 mt-md-3">Bu Kitabı Ödünç Al</a>
+                <% } else if (alreadyBorrowed) { %>
+                    <p class="text-muted mt-2 mt-md-3 mb-0" style="font-size: clamp(0.95rem, 2vw, 1rem);">Bu kitabı zaten ödünç aldınız. İade etmek için <a href="/my-books" style="color: var(--color-primary-dark);">Kitaplarım</a> sayfasına bakın.</p>
+                <% } else { %>
+                    <p class="text-muted mt-2 mt-md-3 mb-0" style="font-size: clamp(0.95rem, 2vw, 1rem);">Bu kitap şu anda ödünç alınamaz.</p>
+                <% } %>
+            <% } else { %>
+                <p class="text-muted mt-2 mt-md-3 mb-0" style="font-size: clamp(0.95rem, 2vw, 1rem);">
+                    Bu kitabı ödünç almak için lütfen <a href="/login" style="color: var(--color-primary-dark);">giriş yapın</a>.
+                </p>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

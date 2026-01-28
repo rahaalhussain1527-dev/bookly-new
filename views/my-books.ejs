@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+
+<h1 class="h2 h1-md mb-2 mb-md-3" style="font-size: clamp(1.5rem, 4vw, 2rem);">Ödünç Aldığım Kitaplar</h1>
+<p class="text-muted mb-3 mb-md-4" style="font-size: clamp(0.875rem, 2vw, 1rem);">Ödünç aldığınız kitapları görüntüleyin ve yönetin</p>
+
+<% if (borrows && borrows.length > 0) { %>
+    <div class="bg-white rounded shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark" style="background-color: var(--color-primary-dark);">
+                    <tr>
+                        <th scope="col" class="text-break">Kitap Adı</th>
+                        <th scope="col" class="text-break d-none d-md-table-cell">Yazar</th>
+                        <th scope="col" class="text-break d-none d-lg-table-cell">Kategori</th>
+                        <th scope="col" class="text-break">Ödünç Alma Tarihi</th>
+                        <th scope="col" class="text-break d-none d-lg-table-cell">İade Tarihi</th>
+                        <th scope="col" class="text-break">Durum</th>
+                        <th scope="col" class="text-break">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% borrows.forEach(borrow => { %>
+                        <tr>
+                            <td class="text-break">
+                                <div class="fw-bold"><%= borrow.title %></div>
+                                <div class="small text-muted d-md-none"><%= borrow.author %></div>
+                                <div class="small text-muted d-lg-none"><%= borrow.category %></div>
+                            </td>
+                            <td class="text-break d-none d-md-table-cell"><%= borrow.author %></td>
+                            <td class="text-break d-none d-lg-table-cell"><%= borrow.category %></td>
+                            <td class="text-break"><%= new Date(borrow.borrow_date).toLocaleDateString('tr-TR') %></td>
+                            <td class="text-break d-none d-lg-table-cell">
+                                <%= borrow.return_date ? new Date(borrow.return_date).toLocaleDateString('tr-TR') : '-' %>
+                            </td>
+                            <td>
+                                <span class="badge <%= borrow.status === 'borrowed' ? 'bg-warning text-dark' : 'bg-success' %>">
+                                    <%= borrow.status === 'borrowed' ? 'Ödünç Alındı' : 'İade Edildi' %>
+                                </span>
+                            </td>
+                            <td>
+                                <% if (borrow.status === 'borrowed') { %>
+                                    <form method="POST" action="/return/<%= borrow.id %>" class="d-inline">
+                                        <button type="submit" class="btn btn-success btn-sm">İade Et</button>
+                                    </form>
+                                <% } else { %>
+                                    <span class="text-muted small">İade Edildi</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+<% } else { %>
+    <div class="text-center p-4 p-md-5 bg-white rounded shadow-sm mt-3 mt-md-4">
+        <p class="text-muted mb-3" style="font-size: clamp(1rem, 2.5vw, 1.1rem);">Henüz hiç kitap ödünç almadınız.</p>
+        <a href="/" class="btn">Kitapları Görüntüle</a>
+    </div>
+<% } %>
+
+<%- include('partials/footer') %>

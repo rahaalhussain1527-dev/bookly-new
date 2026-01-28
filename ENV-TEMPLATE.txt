@@ -1,0 +1,23 @@
+# انسخ هذا الملف إلى .env واملأ القيم
+
+# Database Configuration
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=express
+DB_PORT=3306
+
+# Server Configuration
+PORT=3000
+NODE_ENV=development
+
+# Session Secret (استخدم مفتاح عشوائي في الإنتاج!)
+# لتوليد مفتاح عشوائي: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+SESSION_SECRET=your-secret-key-change-this-in-production
+
+# ملاحظات:
+# - في الإنتاج (Render/Railway)، استخدم معلومات قاعدة البيانات من لوحة التحكم
+# - PORT في Render عادة يكون 10000 أو متغير بيئة PORT
+# - NODE_ENV=production في الإنتاج
+# - SESSION_SECRET يجب أن يكون مفتاح عشوائي قوي في الإنتاج
+

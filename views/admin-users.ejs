@@ -1,0 +1,130 @@
+<%- include('partials/header') %>
+
+<h1 class="h2 h1-md mb-2 mb-md-3" style="font-size: clamp(1.5rem, 4vw, 2rem);">Kullanıcı Yönetimi</h1>
+<p class="text-muted mb-3 mb-md-4" style="font-size: clamp(0.875rem, 2vw, 1rem);">Kullanıcıları görüntüleyin, düzenleyin, yasaklayın veya silin</p>
+
+<% if (users && users.length > 0) { %>
+    <div class="bg-white rounded shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark" style="background-color: var(--color-primary-dark);">
+                    <tr>
+                        <th scope="col" class="text-break">ID</th>
+                        <th scope="col" class="text-break">Ad</th>
+                        <th scope="col" class="text-break">E-posta</th>
+                        <th scope="col" class="text-break d-none d-md-table-cell">Rol</th>
+                        <th scope="col" class="text-break">Durum</th>
+                        <th scope="col" class="text-break d-none d-lg-table-cell">Oluşturulma</th>
+                        <th scope="col" class="text-break">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% users.forEach((u, index) => { %>
+                        <tr id="user-row-<%= u.id %>">
+                            <td class="text-break"><%= u.id %></td>
+                            <td class="text-break"><%= u.name %></td>
+                            <td class="text-break"><%= u.email %></td>
+                            <td class="text-break d-none d-md-table-cell">
+                                <span class="badge <%= u.role === 'admin' ? 'bg-primary' : 'bg-secondary' %>">
+                                    <%= u.role === 'admin' ? 'Yönetici' : 'Kullanıcı' %>
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge <%= u.status === 'active' ? 'bg-success' : 'bg-danger' %>">
+                                    <%= u.status === 'active' ? 'Aktif' : 'Yasaklı' %>
+                                </span>
+                            </td>
+                            <td class="text-break d-none d-lg-table-cell"><%= new Date(u.created_at).toLocaleDateString('tr-TR') %></td>
+                            <td>
+                                <div class="d-flex flex-column flex-sm-row gap-1 gap-sm-2">
+                                    <button type="button" onclick="editUser(<%= u.id %>, '<%= u.name.replace(/'/g, "\\'") %>', '<%= u.email.replace(/'/g, "\\'") %>', '<%= u.role %>', '<%= u.status %>')" 
+                                            class="btn btn-sm btn-outline-primary">Düzenle</button>
+                                    <% if (u.id !== user.id) { %>
+                                        <form method="POST" action="/admin/users/<%= u.id %>/ban" class="d-inline">
+                                            <button type="submit" class="btn btn-sm <%= u.status === 'active' ? 'btn-warning' : 'btn-success' %>">
+                                                <%= u.status === 'active' ? 'Yasakla' : 'Yasağı Kaldır' %>
+                                            </button>
+                                        </form>
+                                        <form method="POST" action="/admin/users/<%= u.id %>/delete" class="d-inline" 
+                                              onsubmit="return confirm('Bu kullanıcıyı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz!');">
+                                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                                        </form>
+                                    <% } else { %>
+                                        <span class="text-muted small">(Siz)</span>
+                                    <% } %>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+<% } else { %>
+    <div class="text-center p-4 p-md-5 bg-white rounded shadow-sm mt-3 mt-md-4">
+        <p class="text-muted mb-0" style="font-size: clamp(1rem, 2.5vw, 1.1rem);">Kullanıcı bulunamadı.</p>
+    </div>
+<% } %>
+
+<!-- Edit User Modal -->
+<div id="editModal" class="modal fade" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="editModalLabel" style="color: var(--color-primary-dark);">Kullanıcıyı Düzenle</h2>
+                <button type="button" class="btn-close" onclick="closeEditModal()" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" id="editForm" class="d-flex flex-column gap-3">
+                    <div>
+                        <label for="edit_name" class="form-label fw-bold">Ad:</label>
+                        <input type="text" id="edit_name" name="name" required class="form-control">
+                    </div>
+                    <div>
+                        <label for="edit_email" class="form-label fw-bold">E-posta:</label>
+                        <input type="email" id="edit_email" name="email" required class="form-control">
+                    </div>
+                    <div>
+                        <label for="edit_role" class="form-label fw-bold">Rol:</label>
+                        <select id="edit_role" name="role" required class="form-select">
+                            <option value="user">Kullanıcı</option>
+                            <option value="admin">Yönetici</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="edit_status" class="form-label fw-bold">Durum:</label>
+                        <select id="edit_status" name="status" required class="form-select">
+                            <option value="active">Aktif</option>
+                            <option value="banned">Yasaklı</option>
+                        </select>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" onclick="closeEditModal()" class="btn btn-secondary">İptal</button>
+                        <button type="submit" class="btn btn-success">Kullanıcıyı Güncelle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function editUser(id, name, email, role, status) {
+    document.getElementById('editForm').action = '/admin/users/' + id + '/update';
+    document.getElementById('edit_name').value = name;
+    document.getElementById('edit_email').value = email;
+    document.getElementById('edit_role').value = role;
+    document.getElementById('edit_status').value = status;
+    const modal = new bootstrap.Modal(document.getElementById('editModal'));
+    modal.show();
+}
+
+function closeEditModal() {
+    const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
+    if (modal) {
+        modal.hide();
+    }
+}
+</script>
+
+<%- include('partials/footer') %>

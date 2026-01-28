@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-10 col-xl-8">
+        <h1 class="h2 h1-md mb-2 mb-md-3" style="font-size: clamp(1.5rem, 4vw, 2rem);">Profilim</h1>
+        <p class="text-muted mb-3 mb-md-4" style="font-size: clamp(0.875rem, 2vw, 1rem);">Hesap ayarlarınızı yönetin</p>
+
+        <!-- Update Profile Section -->
+        <div class="bg-white p-3 p-md-4 rounded shadow-sm mb-3 mb-md-4">
+            <h2 class="h4 h3-md mb-3 mb-md-4" style="color: var(--color-primary-dark); font-size: clamp(1.25rem, 3vw, 1.5rem);">Profili Güncelle</h2>
+            
+            <form method="POST" action="/profile/update" class="d-flex flex-column gap-3">
+                <div>
+                    <label for="name" class="form-label fw-bold">Ad Soyad:</label>
+                    <input type="text" id="name" name="name" value="<%= profileUser.name %>" required class="form-control form-control-lg">
+                </div>
+                
+                <div>
+                    <label for="email" class="form-label fw-bold">E-posta:</label>
+                    <input type="email" id="email" name="email" value="<%= profileUser.email %>" required class="form-control form-control-lg">
+                </div>
+                
+                <button type="submit" class="btn btn-success w-100 w-md-auto" style="padding: 0.75rem 1.5rem;">Profili Güncelle</button>
+            </form>
+        </div>
+
+        <!-- Change Password Section -->
+        <div class="bg-white p-3 p-md-4 rounded shadow-sm mb-3 mb-md-4">
+            <h2 class="h4 h3-md mb-3 mb-md-4" style="color: var(--color-primary-dark); font-size: clamp(1.25rem, 3vw, 1.5rem);">Şifre Değiştir</h2>
+            
+            <form method="POST" action="/profile/password" class="d-flex flex-column gap-3">
+                <div>
+                    <label for="currentPassword" class="form-label fw-bold">Mevcut Şifre:</label>
+                    <input type="password" id="currentPassword" name="currentPassword" required class="form-control form-control-lg">
+                </div>
+                
+                <div>
+                    <label for="newPassword" class="form-label fw-bold">Yeni Şifre:</label>
+                    <input type="password" id="newPassword" name="newPassword" required minlength="6" class="form-control form-control-lg">
+                </div>
+                
+                <div>
+                    <label for="confirmPassword" class="form-label fw-bold">Yeni Şifre Tekrar:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" class="form-control form-control-lg">
+                </div>
+                
+                <button type="submit" class="btn btn-success w-100 w-md-auto" style="padding: 0.75rem 1.5rem;">Şifreyi Değiştir</button>
+            </form>
+        </div>
+
+        <!-- Account Info -->
+        <div class="bg-light p-3 p-md-4 rounded">
+            <h3 class="h5 mb-3 mb-md-4" style="font-size: clamp(1.1rem, 2.5vw, 1.25rem);">Hesap Bilgileri</h3>
+            <div class="d-flex flex-column gap-2">
+                <p class="mb-0"><strong>Rol:</strong> 
+                    <span class="badge <%= profileUser.role === 'admin' ? 'bg-primary' : 'bg-secondary' %>">
+                        <%= profileUser.role === 'admin' ? 'Yönetici' : 'Kullanıcı' %>
+                    </span>
+                </p>
+                <p class="mb-0"><strong>Durum:</strong> 
+                    <span class="badge <%= profileUser.status === 'active' ? 'bg-success' : 'bg-danger' %>">
+                        <%= profileUser.status === 'active' ? 'Aktif' : 'Yasaklı' %>
+                    </span>
+                </p>
+                <p class="mb-0"><strong>Üyelik Tarihi:</strong> <%= new Date(profileUser.created_at).toLocaleDateString('tr-TR') %></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

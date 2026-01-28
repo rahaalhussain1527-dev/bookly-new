@@ -1,0 +1,76 @@
+<%- include('partials/header') %>
+
+<h1 class="h2 h1-md mb-2 mb-md-3" style="font-size: clamp(1.5rem, 4vw, 2rem);">Tüm Kitaplar</h1>
+<p class="text-muted mb-3 mb-md-4" style="font-size: clamp(0.875rem, 2vw, 1rem);">Kütüphanemizdeki tüm kitapları keşfedin</p>
+
+<!-- Filter Section -->
+<div class="bg-white p-3 p-md-4 rounded shadow-sm mb-3 mb-md-4">
+    <form method="GET" action="/books" class="d-flex flex-column flex-sm-row gap-2 align-items-start align-items-sm-center">
+        <label for="category" class="form-label fw-bold mb-0" style="color: var(--color-primary-dark); white-space: nowrap;">Kategoriye Göre Filtrele:</label>
+        <select id="category" name="category" class="form-select flex-grow-1" style="min-width: 200px;">
+            <option value="">Tüm Kategoriler</option>
+            <% categories.forEach(cat => { %>
+                <option value="<%= cat %>" <%= selectedCategory === cat ? 'selected' : '' %>><%= cat %></option>
+            <% }); %>
+        </select>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn">Filtrele</button>
+            <% if (selectedCategory) { %>
+                <a href="/books" class="btn btn-secondary">Filtreyi Temizle</a>
+            <% } %>
+        </div>
+    </form>
+</div>
+
+<!-- Books Grid -->
+<% if (books && books.length > 0) { %>
+    <div class="row g-3 g-md-4">
+        <% books.forEach(book => { %>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="bg-white p-3 rounded shadow-sm h-100 d-flex flex-column" style="transition: transform 0.3s, box-shadow 0.3s;" 
+                     onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.2)'"
+                     onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 5px rgba(0,0,0,0.1)'">
+                    <div class="text-white p-3 rounded text-center mb-3" style="background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%); font-size: clamp(1.5rem, 4vw, 2rem);">
+                        📖
+                    </div>
+                    <h3 class="h5 mb-2" style="color: var(--color-primary-dark); font-size: clamp(1rem, 2.5vw, 1.2rem); min-height: 3rem;"><%= book.title %></h3>
+                    <p class="text-muted small mb-2"><strong>Yazar:</strong> <%= book.author %></p>
+                    <p class="mb-2">
+                        <strong class="small">Kategori:</strong> 
+                        <span class="badge bg-light text-dark" style="font-size: 0.85rem;">
+                            <%= book.category %>
+                        </span>
+                    </p>
+                    <p class="mb-3">
+                        <span class="badge <%= book.available ? 'bg-success' : 'bg-danger' %>" style="font-size: 0.9rem;">
+                            <%= book.available ? 'Müsait' : 'Müsait Değil' %>
+                        </span>
+                    </p>
+                    <a href="/books/<%= book.id %>" class="btn mt-auto w-100">Detayları Görüntüle</a>
+                </div>
+            </div>
+        <% }); %>
+    </div>
+    
+    <div class="text-center text-muted mt-4 mt-md-5">
+        <p class="mb-0" style="font-size: clamp(0.95rem, 2vw, 1rem);">Toplam <strong><%= books.length %></strong> kitap bulundu</p>
+    </div>
+<% } else { %>
+    <div class="text-center p-4 p-md-5 bg-white rounded shadow-sm mt-3 mt-md-4">
+        <div class="display-1 mb-3" style="font-size: clamp(3rem, 8vw, 4rem);">📚</div>
+        <p class="text-muted mb-3" style="font-size: clamp(1rem, 2.5vw, 1.2rem);">
+            <% if (selectedCategory) { %>
+                "<%= selectedCategory %>" kategorisinde kitap bulunamadı.
+            <% } else { %>
+                Henüz kitap bulunmamaktadır.
+            <% } %>
+        </p>
+        <% if (selectedCategory) { %>
+            <a href="/books" class="btn">Tüm Kitapları Görüntüle</a>
+        <% } else { %>
+            <a href="/" class="btn">Ana Sayfaya Dön</a>
+        <% } %>
+    </div>
+<% } %>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Kütüphane Yönetim Sistemi</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous"
+    >
+    <style>
+        :root {
+            /* ألوان يمكن تغييرها بسهولة */
+            --color-bg: #0f172a;             /* خلفية الصفحة */
+            --color-surface: #111827;        /* خلفية البطاقات/المحتوى */
+            --color-text: #e5e7eb;           /* النص الأساسي */
+            --color-muted: #9ca3af;          /* نص ثانوي */
+
+            --color-primary: #16a34a;        /* أخضر أساسي */
+            --color-primary-dark: #15803d;   /* درجة أدكن */
+            --color-primary-soft: #bbf7d0;   /* أخضر فاتح للتنبيهات */
+
+            --color-danger: #ef4444;
+            --color-danger-dark: #b91c1c;
+
+            --color-success: #22c55e;
+            --color-success-dark: #15803d;
+
+            --color-border: #1f2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+        }
+        img, video, canvas, svg {
+            max-width: 100%;
+            height: auto;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+        }
+        .navbar-custom .navbar-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white !important;
+            white-space: nowrap;
+        }
+        .navbar-custom .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            position: relative;
+            transition: opacity 0.3s;
+        }
+        .navbar-custom .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 1rem;
+            bottom: 0.25rem;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary-soft);
+            transition: width 0.3s;
+        }
+        .navbar-custom .navbar-nav .nav-link:hover {
+            opacity: 0.9;
+        }
+        .navbar-custom .navbar-nav .nav-link:hover::after {
+            width: calc(100% - 2rem);
+        }
+        .navbar-custom .navbar-toggler {
+            border-color: rgba(255,255,255,0.3);
+            padding: 0.25rem 0.5rem;
+        }
+        .navbar-custom .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        .user-info-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            padding: 0.5rem 0;
+        }
+        .user-info-nav .btn {
+            white-space: nowrap;
+        }
+        .alert {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--color-border);
+        }
+        .alert-error {
+            background-color: rgba(248, 113, 113, 0.12);
+            color: #fecaca;
+            border-color: var(--color-danger);
+        }
+        .alert-success {
+            background-color: rgba(34, 197, 94, 0.12);
+            color: #bbf7d0;
+            border-color: var(--color-success);
+        }
+        main {
+            min-height: calc(100vh - 200px);
+            padding: 1.5rem 0;
+        }
+        footer {
+            background-color: #020617;
+            color: var(--color-muted);
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid var(--color-border);
+        }
+        /* Prevent horizontal scroll */
+        body {
+            overflow-x: hidden;
+        }
+        /* Word break for long strings */
+        td, th, .text-break, p, span, div {
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+        /* Responsive images */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .img-fluid {
+            max-width: 100%;
+            height: auto;
+        }
+        /* Hero section responsive margins */
+        .hero-section {
+            margin-left: calc(-1rem);
+            margin-right: calc(-1rem);
+        }
+        @media (min-width: 576px) {
+            .hero-section {
+                margin-left: calc(-1.5rem);
+                margin-right: calc(-1.5rem);
+            }
+        }
+        /* Ensure modals are responsive */
+        .modal-dialog {
+            margin: 1rem;
+        }
+        @media (min-width: 576px) {
+            .modal-dialog {
+                margin: 1.75rem auto;
+            }
+        }
+        /* Fix form controls on mobile */
+        .form-control, .form-select {
+            font-size: 16px; /* Prevents zoom on iOS */
+        }
+        @media (max-width: 576px) {
+            .form-control, .form-select {
+                font-size: 16px;
+            }
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--color-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
+        }
+        .btn:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(22, 163, 74, 0.5);
+        }
+        .btn-danger {
+            background-color: var(--color-danger);
+            box-shadow: 0 4px 10px rgba(248, 113, 113, 0.35);
+        }
+        .btn-danger:hover {
+            background-color: var(--color-danger-dark);
+            box-shadow: 0 6px 14px rgba(248, 113, 113, 0.5);
+        }
+        .btn-success {
+            background-color: var(--color-success);
+            box-shadow: 0 4px 10px rgba(34, 197, 94, 0.35);
+        }
+        .btn-success:hover {
+            background-color: var(--color-success-dark);
+            box-shadow: 0 6px 14px rgba(34, 197, 94, 0.5);
+        }
+
+        /* Mobile-first responsive styles */
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 0.75rem;
+            }
+            .navbar-custom .navbar-brand {
+                font-size: 1rem;
+            }
+            main {
+                padding: 1rem 0;
+            }
+            .user-info-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+            }
+            .user-info-nav span {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (min-width: 577px) and (max-width: 768px) {
+            .navbar-custom .navbar-brand {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="/">📚 Kütüphane Yönetim Sistemi</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/books">Tüm Kitaplar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">Hakkımızda</a>
+                    </li>
+                    <% if (user) { %>
+                        <% if (user.role === 'admin') { %>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/admin/dashboard">Kontrol Paneli</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/admin/books">Kitap Yönetimi</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/admin/users">Kullanıcı Yönetimi</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/admin/about">Hakkımızda Yönetimi</a>
+                            </li>
+                        <% } %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/my-books">Kitaplarım</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/profile">Profil</a>
+                        </li>
+                    <% } %>
+                </ul>
+                <div class="user-info-nav">
+                    <% if (user) { %>
+                        <span class="text-white d-none d-md-inline">Hoş geldiniz, <%= user.name %></span>
+                        <span class="text-white d-md-none">Hoş geldiniz, <%= user.name.length > 15 ? user.name.substring(0, 15) + '...' : user.name %></span>
+                        <a href="/logout" class="btn">Çıkış Yap</a>
+                    <% } else { %>
+                        <a href="/login" class="btn me-2">Giriş Yap</a>
+                        <a href="/register" class="btn">Kayıt Ol</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <div class="container">
+            <% if (error) { %>
+                <div class="alert alert-error"><%= error %></div>
+            <% } %>
+            <% if (success) { %>
+                <div class="alert alert-success"><%= success %></div>
+            <% } %>

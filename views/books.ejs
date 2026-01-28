@@ -1,0 +1,161 @@
+<%- include('partials/header') %>
+
+<div class="mb-4">
+    <h1 class="h3 fw-bold mb-1">Kitap Yönetimi</h1>
+    <p class="text-muted mb-0">Kütüphanedeki kitapları ekleyin، düzenleyin veya silin</p>
+</div>
+
+<!-- Add New Book Form -->
+<div class="bg-white rounded-3 shadow-sm p-4 mb-4">
+    <h2 class="h5 mb-3" style="color: var(--color-primary-dark);">Yeni Kitap Ekle</h2>
+    <form method="POST" action="/admin/books" class="row g-3 align-items-end">
+        <div class="col-12 col-md-4">
+            <label for="title" class="form-label fw-semibold">Kitap Adı:</label>
+            <input type="text" id="title" name="title" required class="form-control">
+        </div>
+        <div class="col-12 col-md-4">
+            <label for="author" class="form-label fw-semibold">Yazar:</label>
+            <input type="text" id="author" name="author" required class="form-control">
+        </div>
+        <div class="col-12 col-md-3">
+            <label for="category" class="form-label fw-semibold">Kategori:</label>
+            <input type="text" id="category" name="category" required class="form-control">
+        </div>
+        <div class="col-12 col-md-1 d-flex align-items-center gap-2">
+            <input type="checkbox" id="available" name="available" checked class="form-check-input mt-0">
+            <label for="available" class="form-check-label fw-semibold">Müsait</label>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-success mt-2">Kitap Ekle</button>
+        </div>
+    </form>
+</div>
+
+<!-- Books List -->
+<div class="bg-white rounded-3 shadow-sm p-4">
+    <h2 class="h5 mb-3" style="color: var(--color-primary-dark);">Tüm Kitaplar</h2>
+    
+    <% if (books && books.length > 0) { %>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark" style="background-color: var(--color-primary-dark);">
+                    <tr>
+                        <th scope="col" class="text-break">ID</th>
+                        <th scope="col" class="text-break">Kitap Adı</th>
+                        <th scope="col" class="text-break d-none d-md-table-cell">Yazar</th>
+                        <th scope="col" class="text-break d-none d-lg-table-cell">Kategori</th>
+                        <th scope="col" class="text-break">Durum</th>
+                        <th scope="col" class="text-break">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% books.forEach((book) => { %>
+                        <tr>
+                            <td class="text-break"><%= book.id %></td>
+                            <td class="text-break">
+                                <div class="fw-bold"><%= book.title %></div>
+                                <div class="small text-muted d-md-none"><%= book.author %></div>
+                                <div class="small text-muted d-lg-none"><%= book.category %></div>
+                            </td>
+                            <td class="text-break d-none d-md-table-cell"><%= book.author %></td>
+                            <td class="text-break d-none d-lg-table-cell"><%= book.category %></td>
+                            <td>
+                                <span class="badge <%= book.available ? 'bg-success' : 'bg-danger' %>">
+                                    <%= book.available ? 'Müsait' : 'Müsait Değil' %>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column flex-sm-row gap-1 gap-sm-2">
+                                    <button type="button" 
+                                            class="btn btn-sm btn-outline-secondary edit-btn"
+                                            data-id="<%= book.id %>"
+                                            data-title="<%= book.title.replace(/"/g, '&quot;') %>"
+                                            data-author="<%= book.author.replace(/"/g, '&quot;') %>"
+                                            data-category="<%= book.category.replace(/"/g, '&quot;') %>"
+                                            data-available="<%= book.available %>">
+                                        Düzenle
+                                    </button>
+                                    <form method="POST" action="/admin/books/<%= book.id %>/delete" class="d-inline"
+                                          onsubmit="return confirm('Bu kitabı silmek istediğinizden emin misiniz?');">
+                                        <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    <% } else { %>
+        <p class="text-center text-muted py-4 mb-0">Kütüphanede henüz kitap bulunmamaktadır.</p>
+    <% } %>
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal fade" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="editModalLabel" style="color: var(--color-primary-dark);">Kitabı Düzenle</h2>
+                <button type="button" class="btn-close" onclick="closeEditModal()" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" id="editForm" class="d-flex flex-column gap-3">
+                    <div>
+                        <label for="edit_title" class="form-label fw-semibold">Kitap Adı:</label>
+                        <input type="text" id="edit_title" name="title" required class="form-control">
+                    </div>
+                    <div>
+                        <label for="edit_author" class="form-label fw-semibold">Yazar:</label>
+                        <input type="text" id="edit_author" name="author" required class="form-control">
+                    </div>
+                    <div>
+                        <label for="edit_category" class="form-label fw-semibold">Kategori:</label>
+                        <input type="text" id="edit_category" name="category" required class="form-control">
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" id="edit_available" name="available" class="form-check-input">
+                        <label for="edit_available" class="form-check-label fw-semibold">Müsait</label>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" onclick="closeEditModal()" class="btn btn-secondary">İptal</button>
+                        <button type="submit" class="btn btn-success">Kitabı Güncelle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Handle edit button clicks using data attributes (safer than string concatenation)
+document.addEventListener('DOMContentLoaded', function() {
+    const editButtons = document.querySelectorAll('.edit-btn');
+    editButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const title = this.getAttribute('data-title');
+            const author = this.getAttribute('data-author');
+            const category = this.getAttribute('data-category');
+            const available = this.getAttribute('data-available') === 'true';
+            
+            document.getElementById('editForm').action = '/admin/books/' + id + '/update';
+            document.getElementById('edit_title').value = title;
+            document.getElementById('edit_author').value = author;
+            document.getElementById('edit_category').value = category;
+            document.getElementById('edit_available').checked = available;
+            const modal = new bootstrap.Modal(document.getElementById('editModal'));
+            modal.show();
+        });
+    });
+});
+
+function closeEditModal() {
+    const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
+    if (modal) {
+        modal.hide();
+    }
+}
+</script>
+
+<%- include('partials/footer') %>

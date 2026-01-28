@@ -1,0 +1,115 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<div class="hero-section text-white text-center py-4 py-md-5 mb-4 mb-md-5" style="background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%); border-radius: 0 0 20px 20px; margin-left: calc(-1rem); margin-right: calc(-1rem);">
+    <div class="container px-3 px-md-4">
+        <h1 class="display-4 display-md-3 fw-bold mb-3" style="font-size: clamp(1.75rem, 5vw, 3rem);">Kütüphanemiz Hakkında</h1>
+        <p class="lead" style="font-size: clamp(1rem, 2.5vw, 1.2rem); opacity: 0.9;">Bilgiye erişimin kolay ve hızlı olduğu modern bir kütüphane deneyimi</p>
+    </div>
+</div>
+
+<div class="container-fluid px-0">
+    <% if (sections && sections.length > 0) { %>
+        <% sections.forEach(section => { %>
+            <div class="bg-white p-3 p-md-4 p-lg-5 rounded shadow-sm mb-3 mb-md-4">
+                <h2 class="h3 h2-md mb-3 mb-md-4" style="color: var(--color-primary-dark); font-size: clamp(1.5rem, 4vw, 2rem);"><%= section.title %></h2>
+                <div class="text-muted" style="font-size: clamp(0.95rem, 2vw, 1.1rem); line-height: 1.8; white-space: pre-wrap;"><%= section.content %></div>
+            </div>
+        <% }); %>
+    <% } else { %>
+        <!-- Default content if no sections in database -->
+        <div class="bg-white p-3 p-md-4 p-lg-5 rounded shadow-sm mb-3 mb-md-4">
+            <h2 class="h3 h2-md mb-3 mb-md-4" style="color: var(--color-primary-dark); font-size: clamp(1.5rem, 4vw, 2rem);">Misyonumuz</h2>
+            <p class="text-muted mb-3" style="font-size: clamp(0.95rem, 2vw, 1.1rem); line-height: 1.8;">
+                Kütüphanemiz, toplumun her kesimine kaliteli bilgi kaynaklarına erişim sağlamayı ve okuma kültürünü yaygınlaştırmayı amaçlamaktadır. Modern teknoloji ile geleneksel kütüphane hizmetlerini birleştirerek, kullanıcılarımıza en iyi deneyimi sunuyoruz.
+            </p>
+            <p class="text-muted mb-0" style="font-size: clamp(0.95rem, 2vw, 1.1rem); line-height: 1.8;">
+                Amacımız, bilgiye erişimi kolaylaştırmak, öğrenmeyi teşvik etmek ve toplumun kültürel gelişimine katkıda bulunmaktır.
+            </p>
+        </div>
+
+        <!-- Features Section -->
+        <div class="bg-white p-3 p-md-4 p-lg-5 rounded shadow-sm mb-3 mb-md-4">
+            <h2 class="h3 h2-md text-center mb-4 mb-md-5" style="color: var(--color-primary-dark); font-size: clamp(1.5rem, 4vw, 2rem);">Özelliklerimiz</h2>
+            <div class="row g-3 g-md-4">
+                <div class="col-6 col-md-3">
+                    <div class="text-center p-3">
+                        <div class="display-4 mb-3" style="font-size: clamp(2rem, 6vw, 3rem);">📚</div>
+                        <h3 class="h5 mb-2" style="color: var(--color-primary-dark); font-size: clamp(1rem, 2.5vw, 1.1rem);">Geniş Koleksiyon</h3>
+                        <p class="text-muted small mb-0" style="font-size: clamp(0.875rem, 2vw, 1rem);">Binlerce kitap ve kaynak</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="text-center p-3">
+                        <div class="display-4 mb-3" style="font-size: clamp(2rem, 6vw, 3rem);">🔍</div>
+                        <h3 class="h5 mb-2" style="color: var(--color-primary-dark); font-size: clamp(1rem, 2.5vw, 1.1rem);">Kolay Arama</h3>
+                        <p class="text-muted small mb-0" style="font-size: clamp(0.875rem, 2vw, 1rem);">Hızlı ve kolay kitap arama</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="text-center p-3">
+                        <div class="display-4 mb-3" style="font-size: clamp(2rem, 6vw, 3rem);">⏰</div>
+                        <h3 class="h5 mb-2" style="color: var(--color-primary-dark); font-size: clamp(1rem, 2.5vw, 1.1rem);">7/24 Erişim</h3>
+                        <p class="text-muted small mb-0" style="font-size: clamp(0.875rem, 2vw, 1rem);">İstediğiniz zaman kitap ödünç alın</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="text-center p-3">
+                        <div class="display-4 mb-3" style="font-size: clamp(2rem, 6vw, 3rem);">💻</div>
+                        <h3 class="h5 mb-2" style="color: var(--color-primary-dark); font-size: clamp(1rem, 2.5vw, 1.1rem);">Online Sistem</h3>
+                        <p class="text-muted small mb-0" style="font-size: clamp(0.875rem, 2vw, 1rem);">Modern dijital platform</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <div class="bg-white p-3 p-md-4 p-lg-5 rounded shadow-sm mb-3 mb-md-4">
+            <h2 class="h3 h2-md mb-4 mb-md-5" style="color: var(--color-primary-dark); font-size: clamp(1.5rem, 4vw, 2rem);">Hizmetlerimiz</h2>
+            <div class="row g-3 g-md-4">
+                <div class="col-12 col-md-4">
+                    <div class="p-3 p-md-4 bg-light rounded h-100">
+                        <h3 class="h5 mb-3" style="color: var(--color-primary-dark); font-size: clamp(1.1rem, 2.5vw, 1.25rem);">📖 Kitap Ödünç Alma</h3>
+                        <p class="text-muted mb-0" style="line-height: 1.6; font-size: clamp(0.95rem, 2vw, 1rem);">
+                            Üyelerimiz, kütüphanemizdeki kitapları kolayca ödünç alabilir ve belirlenen süre içinde iade edebilirler.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="p-3 p-md-4 bg-light rounded h-100">
+                        <h3 class="h5 mb-3" style="color: var(--color-primary-dark); font-size: clamp(1.1rem, 2.5vw, 1.25rem);">📋 Kategori Bazlı Arama</h3>
+                        <p class="text-muted mb-0" style="line-height: 1.6; font-size: clamp(0.95rem, 2vw, 1rem);">
+                            Kitapları kategorilere göre filtreleyerek istediğiniz türdeki kitapları kolayca bulabilirsiniz.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="p-3 p-md-4 bg-light rounded h-100">
+                        <h3 class="h5 mb-3" style="color: var(--color-primary-dark); font-size: clamp(1.1rem, 2.5vw, 1.25rem);">👤 Kişisel Hesap Yönetimi</h3>
+                        <p class="text-muted mb-0" style="line-height: 1.6; font-size: clamp(0.95rem, 2vw, 1rem);">
+                            Ödünç aldığınız kitapları görüntüleyebilir, iade edebilir ve hesap bilgilerinizi yönetebilirsiniz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="bg-white p-3 p-md-4 p-lg-5 rounded shadow-sm">
+            <h2 class="h3 h2-md text-center mb-4 mb-md-5" style="color: var(--color-primary-dark); font-size: clamp(1.5rem, 4vw, 2rem);">İletişim</h2>
+            <div class="text-center text-muted">
+                <p class="mb-2 mb-md-3" style="font-size: clamp(0.95rem, 2vw, 1.1rem);">
+                    <strong>E-posta:</strong> <span class="text-break">info@kutuphane.com</span>
+                </p>
+                <p class="mb-2 mb-md-3" style="font-size: clamp(0.95rem, 2vw, 1.1rem);">
+                    <strong>Telefon:</strong> +90 (212) 123 45 67
+                </p>
+                <p class="mb-0" style="font-size: clamp(0.95rem, 2vw, 1.1rem);">
+                    <strong>Adres:</strong> İstanbul, Türkiye
+                </p>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

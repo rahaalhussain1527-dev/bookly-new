@@ -1,0 +1,178 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<div class="hero-section bg-primary text-white text-center py-4 py-md-5 mb-4 mb-md-5" style="background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%); border-radius: 0 0 20px 20px; margin-left: calc(-1rem); margin-right: calc(-1rem);">
+    <div class="container px-3 px-md-4">
+        <h1 class="display-4 display-md-3 fw-bold mb-3 mb-md-4" style="font-size: clamp(1.75rem, 5vw, 3.5rem);">Kütüphanemize Hoş Geldiniz</h1>
+        <p class="lead mb-4 mb-md-5" style="font-size: clamp(1rem, 2.5vw, 1.3rem); opacity: 0.95;">Binlerce kitap ve kaynağa erişim sağlayın</p>
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
+            <a href="/books" class="btn btn-light btn-lg w-100 w-sm-auto" style="color: var(--color-primary-dark); padding: 0.75rem 1.5rem;">Tüm Kitapları Görüntüle</a>
+            <% if (!user) { %>
+                <a href="/register" class="btn btn-lg w-100 w-sm-auto" style="background-color: rgba(255,255,255,0.2); border: 2px solid white; padding: 0.75rem 1.5rem;">Hemen Üye Ol</a>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<% if (typeof stats !== 'undefined' && stats) { %>
+    <div class="row g-3 g-md-4 mb-4 mb-md-5">
+        <div class="col-6 col-md-3">
+            <div class="bg-white p-3 p-md-4 rounded shadow-sm text-center h-100">
+                <div class="display-5 fw-bold mb-2" style="color: var(--color-primary-dark); font-size: clamp(1.75rem, 4vw, 2.5rem);"><%= stats.totalBooks || 0 %></div>
+                <div class="text-muted" style="font-size: clamp(0.875rem, 2vw, 1.1rem);">Toplam Kitap</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="bg-white p-3 p-md-4 rounded shadow-sm text-center h-100">
+                <div class="display-5 fw-bold mb-2 text-success" style="font-size: clamp(1.75rem, 4vw, 2.5rem);"><%= stats.totalAvailable || 0 %></div>
+                <div class="text-muted" style="font-size: clamp(0.875rem, 2vw, 1.1rem);">Müsait Kitap</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="bg-white p-3 p-md-4 rounded shadow-sm text-center h-100">
+                <div class="display-5 fw-bold mb-2" style="color: var(--color-primary); font-size: clamp(1.75rem, 4vw, 2.5rem);"><%= stats.totalCategories || 0 %></div>
+                <div class="text-muted" style="font-size: clamp(0.875rem, 2vw, 1.1rem);">Kategori</div>
+            </div>
+        </div>
+        <% if (user && stats.userBorrowsCount > 0) { %>
+            <div class="col-6 col-md-3">
+                <div class="bg-white p-3 p-md-4 rounded shadow-sm text-center h-100">
+                    <div class="display-5 fw-bold mb-2 text-warning" style="font-size: clamp(1.75rem, 4vw, 2.5rem);"><%= stats.userBorrowsCount || 0 %></div>
+                    <div class="text-muted" style="font-size: clamp(0.875rem, 2vw, 1.1rem);">Ödünç Aldığım</div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+<% } %>
+
+<!-- Latest Books Section -->
+<% if (typeof latestBooks !== 'undefined' && latestBooks && latestBooks.length > 0) { %>
+    <div class="bg-white p-3 p-md-4 rounded shadow-sm mb-4 mb-md-5">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-3 mb-md-4 gap-2">
+            <h2 class="h3 h2-md mb-0" style="color: var(--color-primary-dark); font-size: clamp(1.25rem, 3vw, 2rem);">Yeni Eklenen Kitaplar</h2>
+            <a href="/books" class="text-decoration-none fw-bold" style="color: var(--color-primary-dark); white-space: nowrap;">Tümünü Gör →</a>
+        </div>
+        <div class="row g-3 g-md-4">
+            <% latestBooks.forEach(book => { %>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="border rounded p-3 h-100 d-flex flex-column" style="border-color: #e0e0e0; transition: all 0.3s;" 
+                         onmouseover="this.style.borderColor='var(--color-primary-dark)'; this.style.boxShadow='0 4px 15px rgba(22,163,74,0.3)'"
+                         onmouseout="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none'">
+                        <h3 class="h5 mb-2" style="color: var(--color-primary-dark); font-size: clamp(1rem, 2.5vw, 1.1rem); min-height: 3rem;"><%= book.title %></h3>
+                        <p class="text-muted small mb-2"><strong>Yazar:</strong> <%= book.author %></p>
+                        <p class="mb-2">
+                            <span class="badge bg-light text-dark" style="font-size: 0.85rem;">
+                                <%= book.category %>
+                            </span>
+                        </p>
+                        <p class="mb-3">
+                            <span class="badge <%= book.available ? 'bg-success' : 'bg-danger' %>" style="font-size: 0.85rem;">
+                                <%= book.available ? 'Müsait' : 'Müsait Değil' %>
+                            </span>
+                        </p>
+                        <a href="/books/<%= book.id %>" class="btn mt-auto w-100" style="padding: 0.5rem;">Detayları Gör</a>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+<% } %>
+
+<!-- Books by Category Section -->
+<% if (typeof categories !== 'undefined' && categories && categories.length > 0) { %>
+    <% categories.forEach(category => { %>
+        <% if (typeof booksByCategory !== 'undefined' && booksByCategory[category] && booksByCategory[category].length > 0) { %>
+            <div class="bg-white p-3 p-md-4 rounded shadow-sm mb-4 mb-md-5">
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-3 mb-md-4 gap-2">
+                    <h2 class="h3 h2-md mb-0" style="color: var(--color-primary-dark); font-size: clamp(1.25rem, 3vw, 2rem);">📚 <%= category %></h2>
+                    <a href="/books?category=<%= encodeURIComponent(category) %>" class="text-decoration-none fw-bold" style="color: var(--color-primary-dark); white-space: nowrap;">Tümünü Gör →</a>
+                </div>
+                <div class="row g-3 g-md-4">
+                    <% booksByCategory[category].forEach(book => { %>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="border rounded p-3 h-100 d-flex flex-column" style="border-color: #e0e0e0; transition: all 0.3s;" 
+                                 onmouseover="this.style.borderColor='var(--color-primary-dark)'; this.style.boxShadow='0 4px 15px rgba(22,163,74,0.3)'"
+                                 onmouseout="this.style.borderColor='#e0e0e0'; this.style.boxShadow='none'">
+                                <h3 class="h5 mb-2" style="color: var(--color-primary-dark); font-size: clamp(1rem, 2.5vw, 1.1rem); min-height: 3rem;"><%= book.title %></h3>
+                                <p class="text-muted small mb-2"><strong>Yazar:</strong> <%= book.author %></p>
+                                <p class="mb-3">
+                                    <span class="badge <%= book.available ? 'bg-success' : 'bg-danger' %>" style="font-size: 0.85rem;">
+                                        <%= book.available ? 'Müsait' : 'Müsait Değil' %>
+                                    </span>
+                                </p>
+                                <a href="/books/<%= book.id %>" class="btn mt-auto w-100" style="padding: 0.5rem;">Detayları Gör</a>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+        <% } %>
+    <% }); %>
+<% } %>
+
+<!-- Available Books Section -->
+<% if (typeof availableBooks !== 'undefined' && availableBooks && availableBooks.length > 0) { %>
+    <div class="text-white p-3 p-md-4 p-lg-5 rounded mb-4 mb-md-5" style="background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);">
+        <h2 class="h3 h2-md text-center mb-3 mb-md-4" style="font-size: clamp(1.5rem, 4vw, 2rem);">Müsait Kitaplar</h2>
+        <div class="row g-3 g-md-4">
+            <% availableBooks.slice(0, 6).forEach(book => { %>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <div class="bg-white text-dark rounded p-3 h-100 d-flex flex-column shadow" style="box-shadow: 0 2px 10px rgba(0,0,0,0.2);">
+                        <h3 class="h5 mb-2" style="color: var(--color-primary-dark); font-size: clamp(1rem, 2.5vw, 1.1rem);"><%= book.title %></h3>
+                        <p class="text-muted small mb-1"><strong>Yazar:</strong> <%= book.author %></p>
+                        <p class="text-muted small mb-3"><strong>Kategori:</strong> <%= book.category %></p>
+                        <a href="/books/<%= book.id %>" class="btn mt-auto w-100" style="background-color: var(--color-primary); padding: 0.5rem;">Ödünç Al</a>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+        <% if (availableBooks.length > 6) { %>
+            <div class="text-center mt-3 mt-md-4">
+                <a href="/books" class="btn btn-light btn-lg" style="color: var(--color-primary-dark); padding: 0.75rem 1.5rem; font-size: clamp(0.9rem, 2vw, 1.1rem);">Tüm Müsait Kitapları Görüntüle (<%= availableBooks.length %>)</a>
+            </div>
+        <% } %>
+    </div>
+<% } %>
+
+<!-- Call to Action Section -->
+<div class="text-white p-4 p-md-5 rounded mb-4 mb-md-5 text-center" style="background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);">
+    <h2 class="display-5 display-md-4 mb-3 mb-md-4" style="font-size: clamp(1.75rem, 5vw, 2.5rem);">Hemen Başlayın</h2>
+    <p class="lead mb-4 mb-md-5" style="font-size: clamp(1rem, 2.5vw, 1.2rem); opacity: 0.95;">
+        Kütüphanemize üye olun ve binlerce kitaba erişim sağlayın
+    </p>
+    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
+        <% if (!user) { %>
+            <a href="/register" class="btn btn-light btn-lg w-100 w-sm-auto" style="color: var(--color-primary-dark); padding: 0.75rem 1.5rem; font-size: clamp(1rem, 2.5vw, 1.2rem);">Üye Ol</a>
+            <a href="/login" class="btn btn-lg w-100 w-sm-auto" style="background-color: rgba(255,255,255,0.2); border: 2px solid white; padding: 0.75rem 1.5rem; font-size: clamp(1rem, 2.5vw, 1.2rem);">Giriş Yap</a>
+        <% } else { %>
+            <a href="/books" class="btn btn-light btn-lg w-100 w-sm-auto" style="color: var(--color-primary-dark); padding: 0.75rem 1.5rem; font-size: clamp(1rem, 2.5vw, 1.2rem);">Kitapları Keşfet</a>
+            <a href="/my-books" class="btn btn-lg w-100 w-sm-auto" style="background-color: rgba(255,255,255,0.2); border: 2px solid white; padding: 0.75rem 1.5rem; font-size: clamp(1rem, 2.5vw, 1.2rem);">Kitaplarım</a>
+        <% } %>
+    </div>
+</div>
+
+<!-- About Section -->
+<div class="bg-white p-3 p-md-4 p-lg-5 rounded shadow-sm mb-4 mb-md-5">
+    <div class="row g-4 align-items-center">
+        <div class="col-12 col-lg-6">
+            <h2 class="h3 h2-md mb-3 mb-md-4" style="color: var(--color-primary-dark); font-size: clamp(1.5rem, 4vw, 2rem);">Kütüphanemiz Hakkında</h2>
+            <p class="text-muted mb-3" style="line-height: 1.8; font-size: clamp(0.95rem, 2vw, 1.1rem);">
+                Modern teknoloji ile geleneksel kütüphane hizmetlerini birleştiren kütüphanemiz, toplumun her kesimine kaliteli bilgi kaynaklarına erişim sağlamayı amaçlamaktadır.
+            </p>
+            <p class="text-muted mb-4" style="line-height: 1.8; font-size: clamp(0.95rem, 2vw, 1.1rem);">
+                Binlerce kitap, kolay arama sistemi ve 7/24 erişim imkanı ile hizmetinizdeyiz.
+            </p>
+            <a href="/about" class="btn" style="font-size: clamp(0.95rem, 2vw, 1.1rem); padding: 0.75rem 1.5rem;">Daha Fazla Bilgi</a>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="text-white p-4 p-md-5 rounded text-center" style="background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);">
+                <div class="display-1 mb-3" style="font-size: clamp(3rem, 8vw, 4rem);">📚</div>
+                <div class="display-3 fw-bold mb-2" style="font-size: clamp(2rem, 6vw, 3rem);"><%= typeof stats !== 'undefined' && stats ? (stats.totalBooks || 0) : 0 %></div>
+                <div class="h5" style="font-size: clamp(1rem, 2.5vw, 1.2rem); opacity: 0.9;">Kitap Koleksiyonu</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
